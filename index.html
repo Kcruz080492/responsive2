@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diseño Responsive · Posicionamiento · Variables CSS</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="theme-light">
+
+  <!-- ╔═══════════════════════════════════════════════╗
+       ║  BARRA DE PROGRESO SUPERIOR                   ║
+       ╚═══════════════════════════════════════════════╝ -->
+  <div class="progress-rail">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Contador de diapositivas -->
+  <div class="slide-counter" id="slideCounter">1 / 13</div>
+
+  <!-- Botón de tema claro/oscuro (flotante) -->
+  <button class="theme-toggle" id="themeToggle" title="Cambiar tema">
+    <span id="themeIcon">🌙</span>
+  </button>
+
+  <!-- ╔═══════════════════════════════════════════════╗
+       ║  CONTENEDOR PRINCIPAL                         ║
+       ╚═══════════════════════════════════════════════╝ -->
+  <main class="stage" id="stage">
+
+    <!-- ═══════════════════════════════
+         SLIDE 0 — PORTADA
+    ═══════════════════════════════ -->
+    <section class="slide slide--cover active" id="slide-0">
+      <div class="cover-grid-bg"></div>
+      <div class="cover-body">
+        <div class="cover-pill">Módulos 9 · 10 · 11 · Diseño Web con CSS</div>
+        <h1 class="cover-title">
+          <span class="word w1">Diseño</span>
+          <span class="word w2">Responsive</span>
+          <br/>
+          <span class="word w3">Posicionamiento</span>
+          <span class="amp">&amp;</span>
+          <span class="word w4">Variables CSS</span>
+        </h1>
+        <p class="cover-sub">
+          De páginas rígidas a interfaces que se adaptan a cualquier pantalla
+        </p>
+        <div class="cover-meta">
+          <span class="meta-icon">🎓</span>
+          <span class="meta-text" contenteditable="true" title="Haz clic para editar">
+            Ingeniería en Desarrollo de Software · Universidad de Oriente · 2026
+          </span>
+        </div>
+        <div class="cover-modules">
+          <div class="module-chip">📱 Responsive</div>
+          <div class="module-chip">📌 Posicionamiento</div>
+          <div class="module-chip">🎨 Variables CSS</div>
+        </div>
+        <div class="cover-hint">
+          <kbd>←</kbd> <kbd>→</kbd> para navegar · Haz clic en los botones inferiores
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         SLIDE 1 — ¿QUÉ ES RESPONSIVE? + VIEWPORT
+    ═══════════════════════════════ -->
+    <section class="slide slide--module9" id="slide-1">
+      <div class="slide-header">
+        <span class="badge badge--blue">Módulo 9</span>
+        <h2>¿Qué es el Diseño Responsive?</h2>
+      </div>
+
+      <div class="two-col">
+
+        <div class="content-col">
+          <div class="concept-box">
+            <h3>📱 La realidad de la web</h3>
+            <p>Tu página se verá en decenas de pantallas diferentes. El diseño responsive hace que <strong>se adapte automáticamente</strong> al tamaño del dispositivo, usando el mismo HTML y CSS.</p>
+            <ul class="concept-list">
+              <li>🔄 <strong>Reorganiza</strong> elementos según el espacio</li>
+              <li>📐 <strong>Ajusta</strong> fuentes, márgenes y anchos</li>
+              <li>👁 <strong>Muestra u oculta</strong> contenido según contexto</li>
+              <li>🖼 <strong>Escala imágenes</strong> para no desbordar</li>
+            </ul>
+          </div>
+
+          <div class="concept-box warning-box">
+            <h3>⚠️ Sin responsive…</h3>
+            <p>Los usuarios de móvil verían la versión de escritorio comprimida, tendrían que hacer zoom y desplazarse horizontalmente. Google penaliza esto en el ranking de búsqueda.</p>
+          </div>
+
+          <!-- Metaetiqueta viewport -->
+          <div class="concept-box highlight-box">
+            <h3>🔑 Paso 1 obligatorio: la metaetiqueta viewport</h3>
+            <p>Sin ella, los navegadores móviles simulan ~980px y las media queries no funcionan bien.</p>
+            <div class="code-block">
+<span class="c-comment">&lt;!-- Va en el &lt;head&gt; de TODOS tus HTMLs --&gt;</span>
+<span class="c-tag">&lt;meta</span> <span class="c-attr">name</span>=<span class="c-str">"viewport"</span>
+      <span class="c-attr">content</span>=<span class="c-str">"width=device-width, initial-scale=1.0"</span><span class="c-tag">&gt;</span>
+            </div>
+            <div class="param-table">
+              <div class="param-row"><code>width=device-width</code><span>Ancho real del dispositivo, no el virtual</span></div>
+              <div class="param-row"><code>initial-scale=1.0</code><span>Sin zoom automático al cargar</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagrama visual de dispositivos -->
+        <div class="visual-col">
+          <h3 class="visual-title">Los mismos píxeles, distintas pantallas</h3>
+          <div class="devices-diagram">
+            <div class="device device--mobile">
+              <div class="device-screen">
+                <div class="screen-block sb-full" style="height:18px;">Header</div>
+                <div class="screen-block sb-full" style="height:30px; background: var(--c-accent2);">Contenido</div>
+                <div class="screen-block sb-full" style="height:12px;">Footer</div>
+              </div>
+              <div class="device-label">📱 Móvil<br/><small>360px</small></div>
+            </div>
+            <div class="device device--tablet">
+              <div class="device-screen">
+                <div class="screen-block sb-full" style="height:14px;">Header</div>
+                <div class="screen-row">
+                  <div class="screen-block" style="height:40px; flex:1; background: var(--c-accent2);">Main</div>
+                  <div class="screen-block" style="height:40px; width:30%; background: var(--c-accent3);">Side</div>
+                </div>
+                <div class="screen-block sb-full" style="height:10px;">Footer</div>
+              </div>
+              <div class="device-label">📟 Tablet<br/><small>768px</small></div>
+            </div>
+            <div class="device device--desktop">
+              <div class="device-screen">
+                <div class="screen-block sb-full" style="height:12px;">Header</div>
+                <div class="screen-row">
+                  <div class="screen-block" style="height:50px; width:20%; background: var(--c-accent3);">Nav</div>
+                  <div class="screen-block" style="height:50px; flex:1; background: var(--c-accent2);">Main</div>
+                  <div class="screen-block" style="height:50px; width:20%; background: var(--c-accent4);">Ads</div>
+                </div>
+                <div class="screen-block sb-full" style="height:10px;">Footer</div>
+              </div>
+              <div class="device-label">🖥️ Escritorio<br/><small>1200px</small></div>
+            </div>
+          </div>
+          <p class="visual-caption">¡El mismo HTML, tres layouts distintos gracias a CSS responsive!</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         SLIDE 2 — MEDIA QUERIES
+    ═══════════════════════════════ -->
+    <section class="slide slide--module9" id="slide-2">
+      <div class="slide-header">
+        <span class="badge badge--blue">Módulo 9</span>
+        <h2>Media Queries — Estilos Condicionales</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="content-col">
+          <p class="lead-text">Una <strong>media query</strong> envuelve CSS que solo se aplica cuando se cumplen ciertas condiciones de pantalla.</p>
+
+          <div class="code-block">
+<span class="c-comment">/* Sintaxis básica */</span>
+<span class="c-at">@media</span> (<span class="c-prop">condición</span>) {
+  <span class="c-selector">selector</span> {
+    <span class="c-prop">propiedad</span>: <span class="c-val">valor</span>;
+  }
+}
+          </div>
+
+          <div class="table-card">
+            <table class="info-table">
+              <thead>
+                <tr><th>Característica</th><th>Descripción</th><th>Ejemplo</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>max-width</code></td><td>Ancho ≤ valor</td><td><code>@media (max-width: 600px)</code></td></tr>
+                <tr><td><code>min-width</code></td><td>Ancho ≥ valor</td><td><code>@media (min-width: 768px)</code></td></tr>
+                <tr><td><code>orientation</code></td><td>portrait / landscape</td><td><code>@media (orientation: portrait)</code></td></tr>
+                <tr><td><code>print</code></td><td>Al imprimir</td><td><code>@media print { ... }</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-block">
+<span class="c-comment">/* Combinar condiciones */</span>
+<span class="c-at">@media</span> (<span class="c-prop">min-width</span>: <span class="c-val">768px</span>) <span class="c-at">and</span> (<span class="c-prop">max-width</span>: <span class="c-val">1024px</span>) {
+  <span class="c-comment">/* Solo en tablets */</span>
+}
+<span class="c-at">@media</span> (<span class="c-prop">orientation</span>: <span class="c-val">landscape</span>), (<span class="c-prop">min-width</span>: <span class="c-val">1024px</span>) {
+  <span class="c-comment">/* Landscape OR pantalla grande */</span>
+}
+          </div>
+        </div>
+
+        <!-- Demo interactivo de media queries -->
+        <div class="visual-col">
+          <h3 class="visual-title">🎮 Demo interactivo</h3>
+          <p style="font-size:.85rem; margin-bottom:.5rem;">Arrastra el slider para simular distintos anchos:</p>
+
+          <div class="mq-demo">
+            <input type="range" id="mqSlider" min="280" max="900" value="500" class="mq-slider" />
+            <div class="mq-value" id="mqValue">500px</div>
+            <div class="mq-preview" id="mqPreview">
+              <div class="mq-box" id="mqBox">
+                <div class="mq-header">Header</div>
+                <div class="mq-body" id="mqBody">
+                  <div class="mq-main">Contenido</div>
+                  <div class="mq-side" id="mqSide">Sidebar</div>
+                </div>
+                <div class="mq-footer">Footer</div>
+              </div>
+            </div>
+            <div class="mq-status" id="mqStatus">
+              <span class="mq-tag" id="mqTag">📟 Tablet (600–1024px)</span>
+            </div>
+            <div class="mq-breakpoints">
+              <div class="bp-marker" style="left:0%"><span>280</span></div>
+              <div class="bp-marker" style="left:25%"><span>480</span></div>
+              <div class="bp-marker" style="left:45%"><span>600</span></div>
+              <div class="bp-marker" style="left:70%"><span>768</span></div>
+              <div class="bp-marker" style="left:88%"><span>860</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         SLIDE 3 — MOBILE FIRST + BREAKPOINTS + GRID RESPONSIVE
+    ═══════════════════════════════ -->
+    <section class="slide slide--module9" id="slide-3">
+      <div class="slide-header">
+        <span class="badge badge--blue">Módulo 9</span>
+        <h2>Mobile First · Breakpoints · Grid Responsive</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="content-col">
+          <div class="concept-box highlight-box">
+            <h3>📱 → 🖥️ Mobile First</h3>
+            <p>Diseña primero para el móvil. Usa <code>min-width</code> para <em>mejorar</em> hacia pantallas más grandes.</p>
+            <div class="compare-strip">
+              <div class="compare-item good">
+                <span class="compare-label">✅ Mobile First</span>
+                <pre class="mini-code">/* Base: móvil */
+.menu { display: block; }
+
+/* Tablet+ */
+@media (min-width: 768px) {
+  .menu { display: flex; }
+}</pre>
+              </div>
+              <div class="compare-item bad">
+                <span class="compare-label">⚠️ Desktop First</span>
+                <pre class="mini-code">/* Base: escritorio */
+.menu { display: flex; }
+
+/* Móvil */
+@media (max-width: 767px) {
+  .menu { display: block; }
+}</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept-box">
+            <h3>📏 Breakpoints comunes</h3>
+            <div class="bp-table">
+              <div class="bp-row"><div class="bp-device">📱 Móvil base</div><div class="bp-value">sin @media (base)</div></div>
+              <div class="bp-row"><div class="bp-device">📱+ Móvil grande</div><div class="bp-value"><code>min-width: 480px</code></div></div>
+              <div class="bp-row"><div class="bp-device">📟 Tablet</div><div class="bp-value"><code>min-width: 768px</code></div></div>
+              <div class="bp-row"><div class="bp-device">💻 Laptop</div><div class="bp-value"><code>min-width: 1024px</code></div></div>
+              <div class="bp-row"><div class="bp-device">🖥️ Escritorio</div><div class="bp-value"><code>min-width: 1200px</code></div></div>
+            </div>
+            <p class="tip-text">💡 Añade un breakpoint cuando tu diseño <em>empieza a verse mal</em>, no por dispositivo específico.</p>
+          </div>
+        </div>
+
+        <div class="visual-col">
+          <h3 class="visual-title">Grid responsive sin media queries</h3>
+          <div class="code-block">
+<span class="c-comment">/* auto-fit + minmax = magia responsive */</span>
+<span class="c-selector">.galeria</span> {
+  <span class="c-prop">display</span>: <span class="c-val">grid</span>;
+  <span class="c-prop">grid-template-columns</span>:
+    <span class="c-val">repeat(auto-fit, minmax(180px, 1fr))</span>;
+  <span class="c-prop">gap</span>: <span class="c-val">16px</span>;
+}
+          </div>
+          <div class="auto-grid-demo">
+            <div class="ag-item">🃏 Card 1</div>
+            <div class="ag-item">🃏 Card 2</div>
+            <div class="ag-item">🃏 Card 3</div>
+            <div class="ag-item">🃏 Card 4</div>
+            <div class="ag-item">🃏 Card 5</div>
+            <div class="ag-item">🃏 Card 6</div>
+          </div>
+          <p class="visual-caption">↔️ Redimensiona la ventana del navegador para ver el efecto</p>
+
+          <div class="code-block" style="margin-top:1rem;">
+<span class="c-comment">/* Tipografía que escala con rem */</span>
+<span class="c-selector">html</span> { <span class="c-prop">font-size</span>: <span class="c-val">14px</span>; } <span class="c-comment">/* móvil */</span>
+<span class="c-at">@media</span> (<span class="c-prop">min-width</span>: <span class="c-val">768px</span>)  { <span class="c-selector">html</span> { <span class="c-prop">font-size</span>: <span class="c-val">16px</span>; } }
+<span class="c-at">@media</span> (<span class="c-prop">min-width</span>: <span class="c-val">1200px</span>) { <span class="c-selector">html</span> { <span class="c-prop">font-size</span>: <span class="c-val">18px</span>; } }
+<span class="c-comment">/* Todos los rem escalan solos ✨ */</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         SLIDE 4 — UNIDADES RELATIVAS, IMÁGENES FLUIDAS, CLAMP()
+    ═══════════════════════════════ -->
+    <section class="slide slide--module9" id="slide-4">
+      <div class="slide-header">
+        <span class="badge badge--blue">Módulo 9</span>
+        <h2>Unidades Relativas · Imágenes Fluidas · clamp()</h2>
+      </div>
+
+      <div class="three-col">
+
+        <div class="concept-box">
+          <h3>🖼️ Imágenes fluidas</h3>
+          <div class="code-block">
+<span class="c-selector">img</span> {
+  <span class="c-prop">max-width</span>: <span class="c-val">100%</span>;
+  <span class="c-prop">height</span>: <span class="c-val">auto</span>;
+}
+<span class="c-selector">.contenedor</span> {
+  <span class="c-prop">width</span>: <span class="c-val">100%</span>;
+  <span class="c-prop">max-width</span>: <span class="c-val">1200px</span>;
+  <span class="c-prop">margin</span>: <span class="c-val">0 auto</span>;
+}
+          </div>
+          <div class="fluid-img-demo">
+            <div class="fluid-container">
+              <div class="fluid-img">🖼️ Imagen fluida</div>
+            </div>
+          </div>
+          <p class="tip-text">La imagen nunca desborda su contenedor y mantiene proporciones.</p>
+        </div>
+
+        <div class="concept-box highlight-box">
+          <h3>✨ clamp() — Valores fluidos</h3>
+          <p>Define un valor que crece <strong>suavemente</strong> entre un mínimo y un máximo sin breakpoints.</p>
+          <div class="code-block">
+<span class="c-comment">/* clamp(mínimo, ideal, máximo) */</span>
+<span class="c-selector">h1</span> {
+  <span class="c-prop">font-size</span>:
+    <span class="c-val">clamp(1.5rem, 5vw, 3rem)</span>;
+}
+<span class="c-comment">/* 1.5rem en móvil, 3rem en escritorio */</span>
+<span class="c-comment">/* crece suave con el viewport */</span>
+
+<span class="c-selector">.caja</span> {
+  <span class="c-prop">width</span>: <span class="c-val">min(100%, 500px)</span>;
+  <span class="c-prop">padding</span>:
+    <span class="c-val">clamp(1rem, 3vw, 2.5rem)</span>;
+}
+          </div>
+          <!-- Demo interactivo de clamp -->
+          <div class="clamp-demo">
+            <div class="clamp-title" id="clampTitle">Título Fluido</div>
+            <input type="range" id="clampSlider" min="300" max="1200" value="700" class="mq-slider" style="width:100%; margin-top:.5rem;" />
+            <div style="font-size:.75rem; color: var(--c-text-muted); text-align:center;">← Simula el ancho del viewport →</div>
+          </div>
+        </div>
+
+        <div class="concept-box">
+          <h3>📐 Unidades relativas clave</h3>
+          <div class="units-grid">
+            <div class="unit-card">
+              <code>rem</code>
+              <small>Relativo al &lt;html&gt;</small>
+              <span class="unit-example">2rem = 32px (base 16px)</span>
+            </div>
+            <div class="unit-card">
+              <code>em</code>
+              <small>Relativo al padre</small>
+              <span class="unit-example">Cuidado: se acumula</span>
+            </div>
+            <div class="unit-card">
+              <code>vw</code>
+              <small>% del viewport width</small>
+              <span class="unit-example">50vw = mitad del ancho</span>
+            </div>
+            <div class="unit-card">
+              <code>vh</code>
+              <small>% del viewport height</small>
+              <span class="unit-example">100vh = pantalla completa</span>
+            </div>
+            <div class="unit-card">
+              <code>%</code>
+              <small>Relativo al contenedor</small>
+              <span class="unit-example">width: 50% del padre</span>
+            </div>
+            <div class="unit-card highlight-unit">
+              <code>fr</code>
+              <small>Fracción en Grid</small>
+              <span class="unit-example">1fr 2fr 1fr = 25% 50% 25%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         SLIDE 5 — POSITION: static, relative, absolute
+    ═══════════════════════════════ -->
+    <section class="slide slide--module10" id="slide-5">
+      <div class="slide-header">
+        <span class="badge badge--green">Módulo 10</span>
+        <h2>Posicionamiento: static · relative · absolute</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="content-col">
+          <p class="lead-text">La propiedad <code>position</code> controla cómo un elemento se ubica en la página y cuál es su referencia de posición.</p>
+
+          <div class="position-tabs">
+            <button class="ptab active" data-pos="static">static</button>
+            <button class="ptab" data-pos="relative">relative</button>
+            <button class="ptab" data-pos="absolute">absolute</button>
+          </div>
+
+          <div class="pos-panel active" id="pos-static">
+            <div class="code-block">
+<span class="c-comment">/* Valor por defecto de TODOS los elementos */</span>
+<span class="c-selector">.caja</span> { <span class="c-prop">position</span>: <span class="c-val">static</span>; }
+<span class="c-comment">/* top, left, right, bottom, z-index: NO tienen efecto */</span>
+            </div>
+            <div class="pos-visual">
+              <div class="flow-box">Caja 1 (static)</div>
+              <div class="flow-box flow-highlight">Caja 2 (static)</div>
+              <div class="flow-box">Caja 3 (static)</div>
+              <p class="visual-caption">Flujo normal: bloques uno tras otro</p>
+            </div>
+          </div>
+
+          <div class="pos-panel" id="pos-relative">
+            <div class="code-block">
+<span class="c-selector">.caja-2</span> {
+  <span class="c-prop">position</span>: <span class="c-val">relative</span>;
+  <span class="c-prop">top</span>: <span class="c-val">20px</span>;
+  <span class="c-prop">left</span>: <span class="c-val">30px</span>;
+}
+<span class="c-comment">/* El espacio original se CONSERVA */</span>
+<span class="c-comment">/* Los vecinos no se mueven */</span>
+            </div>
+            <div class="pos-visual">
+              <div class="flow-box">Caja 1</div>
+              <div class="flow-box flow-ghost">Espacio original reservado</div>
+              <div class="flow-box flow-relative">Caja 2 desplazada →↓</div>
+              <div class="flow-box">Caja 3 no se mueve</div>
+            </div>
+          </div>
+
+          <div class="pos-panel" id="pos-absolute">
+            <div class="code-block">
+<span class="c-selector">.padre</span> { <span class="c-prop">position</span>: <span class="c-val">relative</span>; } <span class="c-comment">← referencia</span>
+<span class="c-selector">.etiqueta</span> {
+  <span class="c-prop">position</span>: <span class="c-val">absolute</span>;
+  <span class="c-prop">top</span>: <span class="c-val">10px</span>; <span class="c-prop">right</span>: <span class="c-val">10px</span>;
+}
+<span class="c-comment">/* Sale del flujo. Se posiciona respecto */</span>
+<span class="c-comment">/* al ancestro "posicionado" más cercano */</span>
+            </div>
+            <div class="pos-visual">
+              <div class="flow-box">Caja 1</div>
+              <div class="flow-box">Caja 2 (toma el lugar de la 3)</div>
+              <div class="absolute-demo-container">
+                <span class="absolute-demo-label">OFERTA</span>
+                Tarjeta producto
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-col">
+          <h3 class="visual-title">Tabla resumen</h3>
+          <div class="table-card">
+            <table class="info-table">
+              <thead><tr><th>Valor</th><th>Flujo</th><th>Referencia</th></tr></thead>
+              <tbody>
+                <tr><td><code>static</code></td><td>✅ Normal</td><td>—</td></tr>
+                <tr><td><code>relative</code></td><td>✅ Conserva espacio</td><td>Su posición original</td></tr>
+                <tr><td><code>absolute</code></td><td>❌ Sale del flujo</td><td>Ancestro posicionado</td></tr>
+                <tr><td><code>fixed</code></td><td>❌ Sale del flujo</td><td>Viewport (ventana)</td></tr>
+                <tr><td><code>sticky</code></td><td>✅ Híbrido</td><td>Contenedor padre</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="concept-box warning-box" style="margin-top:1rem;">
+            <h3>⚠️ Error más frecuente</h3>
+            <p>Si olvidas poner <code>position: relative</code> en el padre, el hijo <code>absolute</code> buscará el siguiente ancestro posicionado… ¡que puede ser el <code>&lt;html&gt;</code>!</p>
+            <div style="display:flex; gap:.5rem; margin-top:.5rem; flex-wrap: wrap;">
+              <div class="mini-demo wrong-demo">
+                <div class="mini-abs wrong-abs">😵 Aparece aquí</div>
+                Sin relative
+              </div>
+              <div class="mini-demo right-demo" style="position:relative; overflow:hidden;">
+                <div class="mini-abs right-abs">✅ Correcto</div>
+                Con relative
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         SLIDE 6 — FIXED & STICKY
+    ═══════════════════════════════ -->
+    <section class="slide slide--module10" id="slide-6">
+      <div class="slide-header">
+        <span class="badge badge--green">Módulo 10</span>
+        <h2>Position fixed &amp; sticky</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="content-col">
+          <div class="concept-box highlight-box">
+            <h3>📌 position: fixed</h3>
+            <p>Se fija respecto al <strong>viewport</strong>. Al hacer scroll el elemento permanece en el mismo lugar de la pantalla.</p>
+            <div class="code-block">
+<span class="c-selector">.navbar-fija</span> {
+  <span class="c-prop">position</span>: <span class="c-val">fixed</span>;
+  <span class="c-prop">top</span>: <span class="c-val">0</span>;
+  <span class="c-prop">left</span>: <span class="c-val">0</span>;
+  <span class="c-prop">width</span>: <span class="c-val">100%</span>;
+  <span class="c-prop">z-index</span>: <span class="c-val">1000</span>;
+}
+<span class="c-comment">/* ¡Añade padding-top al body para que */</span>
+<span class="c-comment">   el nav no tape el primer contenido! */</span>
+
+<span class="c-selector">.btn-flotante</span> {
+  <span class="c-prop">position</span>: <span class="c-val">fixed</span>;
+  <span class="c-prop">bottom</span>: <span class="c-val">24px</span>;
+  <span class="c-prop">right</span>: <span class="c-val">24px</span>;
+}
+            </div>
+            <p class="tip-text">📌 Úsalo para: navbar, botón flotante "volver arriba", banner de cookies</p>
+          </div>
+
+          <div class="concept-box">
+            <h3>🔗 position: sticky</h3>
+            <p>Híbrido: se comporta como <strong>relative</strong> hasta cruzar un umbral, luego se adhiere como si fuera <strong>fixed</strong> dentro de su contenedor padre.</p>
+            <div class="code-block">
+<span class="c-selector">.encabezado-seccion</span> {
+  <span class="c-prop">position</span>: <span class="c-val">sticky</span>;
+  <span class="c-prop">top</span>: <span class="c-val">0</span>;
+  <span class="c-prop">background</span>: <span class="c-val">var(--c-surface)</span>;
+  <span class="c-prop">z-index</span>: <span class="c-val">10</span>;
+}
+<span class="c-comment">/* Scrollea la lista de abajo para verlo */</span>
+            </div>
+            <p class="tip-text">🔗 Úsalo para: headers de tabla al hacer scroll, categorías de lista, tabs de navegación</p>
+          </div>
+        </div>
+
+        <div class="visual-col">
+          <!-- Demo de sticky -->
+          <h3 class="visual-title">Demo: sticky en lista de categorías</h3>
+          <div class="sticky-demo-container">
+            <div class="sticky-demo-scroll" id="stickyScroll">
+              <div class="sticky-cat">🎨 Categoría: Diseño</div>
+              <div class="sticky-item">CSS Flexbox</div>
+              <div class="sticky-item">CSS Grid</div>
+              <div class="sticky-item">Responsive</div>
+              <div class="sticky-item">Animaciones</div>
+              <div class="sticky-cat">💻 Categoría: JavaScript</div>
+              <div class="sticky-item">Variables</div>
+              <div class="sticky-item">Funciones</div>
+              <div class="sticky-item">Arrays</div>
+              <div class="sticky-item">DOM</div>
+              <div class="sticky-cat">🗄️ Categoría: Backend</div>
+              <div class="sticky-item">Node.js</div>
+              <div class="sticky-item">Express</div>
+              <div class="sticky-item">Bases de datos</div>
+              <div class="sticky-item">APIs REST</div>
+            </div>
+          </div>
+          <p class="visual-caption">↕️ Haz scroll dentro del recuadro para ver el efecto sticky</p>
+
+          <!-- Fixed vs sticky comparación visual -->
+          <div class="fscompare">
+            <div class="fscompare-item">
+              <strong>fixed</strong>
+              <div class="fsbox fixed-demo-box">
+                <div class="fs-bar">Navbar fixed</div>
+                <div class="fs-content">
+                  <div class="fs-block"></div>
+                  <div class="fs-block"></div>
+                </div>
+              </div>
+              <small>Siempre visible en pantalla</small>
+            </div>
+            <div class="fscompare-item">
+              <strong>sticky</strong>
+              <div class="fsbox sticky-demo-box">
+                <div class="fs-content">
+                  <div class="fs-block"></div>
+                  <div class="fs-bar stick-show">Se pega aquí</div>
+                  <div class="fs-block"></div>
+                </div>
+              </div>
+              <small>Se pega al cruzar el umbral</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         SLIDE 7 — Z-INDEX Y SUPERPOSICIÓN
+    ═══════════════════════════════ -->
+    <section class="slide slide--module10" id="slide-7">
+      <div class="slide-header">
+        <span class="badge badge--green">Módulo 10</span>
+        <h2>z-index y Superposición de Capas</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="content-col">
+          <p class="lead-text">El <code>z-index</code> controla el <strong>orden de apilamiento</strong> de los elementos posicionados (todos menos <code>static</code>). Mayor valor = más arriba visualmente.</p>
+
+          <div class="code-block">
+<span class="c-comment">/* z-index solo funciona con position ≠ static */</span>
+<span class="c-selector">.modal</span>     { <span class="c-prop">position</span>: <span class="c-val">fixed</span>;  <span class="c-prop">z-index</span>: <span class="c-val">1000</span>; }
+<span class="c-selector">.overlay</span>   { <span class="c-prop">position</span>: <span class="c-val">fixed</span>;  <span class="c-prop">z-index</span>: <span class="c-val">999</span>;  }
+<span class="c-selector">.navbar</span>    { <span class="c-prop">position</span>: <span class="c-val">sticky</span>; <span class="c-prop">z-index</span>: <span class="c-val">100</span>;  }
+<span class="c-selector">.tooltip</span>   { <span class="c-prop">position</span>: <span class="c-val">absolute</span>;<span class="c-prop">z-index</span>: <span class="c-val">50</span>;   }
+<span class="c-selector">.contenido</span> { <span class="c-prop">position</span>: <span class="c-val">relative</span>;<span class="c-prop">z-index</span>: <span class="c-val">1</span>;    }
+          </div>
+
+          <div class="concept-box warning-box">
+            <h3>⚠️ Cuidado con los z-index altos</h3>
+            <p>Algunos equipos acaban con z-index: 9999999 en todos lados. La solución es usar una <strong>escala definida</strong>:</p>
+            <div class="code-block">
+<span class="c-selector">:root</span> {
+  <span class="c-prop">--z-base</span>:    <span class="c-val">1</span>;
+  <span class="c-prop">--z-dropdown</span>:<span class="c-val">50</span>;
+  <span class="c-prop">--z-header</span>:  <span class="c-val">100</span>;
+  <span class="c-prop">--z-overlay</span>: <span class="c-val">500</span>;
+  <span class="c-prop">--z-modal</span>:   <span class="c-val">1000</span>;
+}
+            </div>
+          </div>
+
+          <div class="concept-box">
+            <h3>🔢 z-index negativo</h3>
+            <p>Un z-index negativo pone el elemento <em>detrás</em> del flujo normal del documento. Útil para fondos decorativos.</p>
+            <div class="code-block">
+<span class="c-selector">.decoracion-fondo</span> {
+  <span class="c-prop">position</span>: <span class="c-val">absolute</span>;
+  <span class="c-prop">z-index</span>: <span class="c-val">-1</span>; <span class="c-comment">/* va detrás de todo */</span>
+}
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo visual interactivo de capas -->
+        <div class="visual-col">
+          <h3 class="visual-title">🎮 Demo interactivo de capas</h3>
+          <p style="font-size:.82rem; margin-bottom:.5rem;">Ajusta el z-index de cada capa:</p>
+
+          <div class="z-demo-area">
+            <div class="z-layer" id="zLayer1" style="background: var(--c-accent4); left:10px; top:10px; z-index: 3;">
+              Capa A<br/><code>z-index: <span class="z-val">3</span></code>
+            </div>
+            <div class="z-layer" id="zLayer2" style="background: var(--c-accent2); left:50px; top:40px; z-index: 1;">
+              Capa B<br/><code>z-index: <span class="z-val">1</span></code>
+            </div>
+            <div class="z-layer" id="zLayer3" style="background: var(--c-accent3); left:90px; top:20px; z-index: 2;">
+              Capa C<br/><code>z-index: <span class="z-val">2</span></code>
+            </div>
+          </div>
+
+          <div class="z-controls">
+            <div class="z-control-row">
+              <label>Capa A z-index:</label>
+              <input type="range" min="-1" max="5" value="3" id="zA" class="mq-slider" style="width:120px;">
+              <span id="zAVal">3</span>
+            </div>
+            <div class="z-control-row">
+              <label>Capa B z-index:</label>
+              <input type="range" min="-1" max="5" value="1" id="zB" class="mq-slider" style="width:120px;">
+              <span id="zBVal">1</span>
+            </div>
+            <div class="z-control-row">
+              <label>Capa C z-index:</label>
+              <input type="range" min="-1" max="5" value="2" id="zC" class="mq-slider" style="width:120px;">
+              <span id="zCVal">2</span>
+            </div>
+          </div>
+          <p class="visual-caption">Observa cómo cambia el orden de superposición</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         SLIDE 8 — VARIABLES CSS, :root, var()
+    ═══════════════════════════════ -->
+    <section class="slide slide--module11" id="slide-8">
+      <div class="slide-header">
+        <span class="badge badge--purple">Módulo 11</span>
+        <h2>Variables CSS — Custom Properties</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="content-col">
+          <div class="concept-box highlight-box">
+            <h3>🎯 ¿Por qué usarlas?</h3>
+            <ul class="concept-list">
+              <li>🔧 <strong>Mantenibilidad:</strong> cambia en un lugar, se actualiza en todo el CSS</li>
+              <li>📖 <strong>Legibilidad:</strong> <code>--color-primario</code> es más claro que <code>#0a2e5a</code></li>
+              <li>⚡ <strong>Dinamismo:</strong> cambian en tiempo real con JS o media queries</li>
+              <li>🎨 <strong>Temas:</strong> modo claro/oscuro con pocas líneas</li>
+            </ul>
+          </div>
+
+          <div class="code-block">
+<span class="c-comment">/* 1. Definir en :root → accesibles en todo el documento */</span>
+<span class="c-selector">:root</span> {
+  <span class="c-comment">/* Colores */</span>
+  <span class="c-prop">--color-primario</span>:   <span class="c-val">#0a2e5a</span>;
+  <span class="c-prop">--color-secundario</span>: <span class="c-val">#2e75b6</span>;
+  <span class="c-prop">--color-fondo</span>:      <span class="c-val">#f5f5f5</span>;
+
+  <span class="c-comment">/* Tipografía */</span>
+  <span class="c-prop">--fs-base</span>:    <span class="c-val">1rem</span>;
+  <span class="c-prop">--fs-titulo</span>:  <span class="c-val">2rem</span>;
+
+  <span class="c-comment">/* Espaciados */</span>
+  <span class="c-prop">--espacio-sm</span>: <span class="c-val">0.5rem</span>;
+  <span class="c-prop">--espacio-md</span>: <span class="c-val">1rem</span>;
+  <span class="c-prop">--espacio-lg</span>: <span class="c-val">2rem</span>;
+}
+
+<span class="c-comment">/* 2. Usar con var() */</span>
+<span class="c-selector">body</span> {
+  <span class="c-prop">background</span>: <span class="c-val">var(--color-fondo)</span>;
+  <span class="c-prop">font-size</span>:  <span class="c-val">var(--fs-base)</span>;
+}
+<span class="c-selector">h1</span>   { <span class="c-prop">color</span>: <span class="c-val">var(--color-primario)</span>; }
+<span class="c-selector">.btn</span> { <span class="c-prop">padding</span>: <span class="c-val">var(--espacio-sm) var(--espacio-md)</span>; }
+
+<span class="c-comment">/* 3. Valor de respaldo (fallback) */</span>
+<span class="c-prop">color</span>: <span class="c-val">var(--color-acento, #e74c3c)</span>;
+<span class="c-comment">/* Si --color-acento no existe, usa #e74c3c */</span>
+          </div>
+        </div>
+
+        <!-- Demo visual interactivo -->
+        <div class="visual-col">
+          <h3 class="visual-title">🎮 Cambia las variables en tiempo real</h3>
+          <div class="var-demo" id="varDemo">
+            <h2 class="var-title" id="varDemoTitle">Título del sitio</h2>
+            <p class="var-text" id="varDemoText">Este es el texto de ejemplo que usa todas las variables CSS definidas arriba.</p>
+            <button class="var-btn" id="varDemoBtn">Botón de acción</button>
+            <div class="var-card" id="varDemoCard">
+              <strong>Tarjeta de componente</strong>
+              <p>Usa los mismos colores y espaciados del sistema de diseño.</p>
+            </div>
+          </div>
+
+          <div class="var-controls">
+            <div class="var-control-row">
+              <label>Color primario:</label>
+              <input type="color" id="colorPrimario" value="#0a2e5a" />
+            </div>
+            <div class="var-control-row">
+              <label>Color fondo:</label>
+              <input type="color" id="colorFondo" value="#f5f5f5" />
+            </div>
+            <div class="var-control-row">
+              <label>Espaciado base:</label>
+              <input type="range" min="4" max="32" value="16" id="espacioBase" class="mq-slider" style="width:100px;">
+              <span id="espacioVal">16px</span>
+            </div>
+          </div>
+          <p class="visual-caption">¡Una variable en :root afecta a TODO el componente!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         SLIDE 9 — ÁMBITO, REDEFINICIÓN Y VARIABLES CON MEDIA QUERIES
+    ═══════════════════════════════ -->
+    <section class="slide slide--module11" id="slide-9">
+      <div class="slide-header">
+        <span class="badge badge--purple">Módulo 11</span>
+        <h2>Ámbito · Redefinición · Variables con Media Queries</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="content-col">
+          <div class="concept-box">
+            <h3>🔭 Ámbito (Scope) local</h3>
+            <p>Una variable definida dentro de un selector solo es accesible en ese selector y sus hijos.</p>
+            <div class="code-block">
+<span class="c-selector">:root</span>  { <span class="c-prop">--color-global</span>: <span class="c-val">blue</span>; } <span class="c-comment">/* TODO el doc */</span>
+<span class="c-selector">.card</span>  { <span class="c-prop">--color-card</span>: <span class="c-val">#eee</span>; }  <span class="c-comment">/* Solo .card */</span>
+
+<span class="c-comment">/* ✅ Funciona: */</span>
+<span class="c-selector">.card</span>    { <span class="c-prop">background</span>: <span class="c-val">var(--color-card)</span>; }
+<span class="c-selector">.card h3</span> { <span class="c-prop">color</span>:       <span class="c-val">var(--color-global)</span>; }
+
+<span class="c-comment">/* ❌ No funciona: .footer NO es hijo de .card */</span>
+<span class="c-selector">.footer</span> { <span class="c-prop">background</span>: <span class="c-val">var(--color-card)</span>; }
+            </div>
+          </div>
+
+          <div class="concept-box highlight-box">
+            <h3>🔄 Redefinición por herencia</h3>
+            <div class="code-block">
+<span class="c-selector">:root</span>     { <span class="c-prop">--color-texto</span>: <span class="c-val">#222</span>; }
+<span class="c-selector">.alerta</span>   {
+  <span class="c-prop">--color-texto</span>: <span class="c-val">#c0392b</span>; <span class="c-comment">/* Redefine aquí */</span>
+  <span class="c-prop">color</span>: <span class="c-val">var(--color-texto)</span>; <span class="c-comment">/* = #c0392b */</span>
+}
+<span class="c-selector">p</span>         { <span class="c-prop">color</span>: <span class="c-val">var(--color-texto)</span>; } <span class="c-comment">/* = #222 */</span>
+<span class="c-selector">.alerta p</span> { <span class="c-prop">color</span>: <span class="c-val">var(--color-texto)</span>; } <span class="c-comment">/* = #c0392b */</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-col">
+          <div class="concept-box" style="margin-bottom:1rem;">
+            <h3>📱 Variables + Media Queries</h3>
+            <p>La técnica más potente: redefine variables en :root dentro de @media y todo el sistema escala automáticamente.</p>
+            <div class="code-block">
+<span class="c-selector">:root</span> {
+  <span class="c-prop">--fs-titulo</span>:    <span class="c-val">1.5rem</span>;
+  <span class="c-prop">--espacio-base</span>: <span class="c-val">0.75rem</span>;
+}
+<span class="c-at">@media</span> (<span class="c-prop">min-width</span>: <span class="c-val">768px</span>) {
+  <span class="c-selector">:root</span> { <span class="c-prop">--fs-titulo</span>: <span class="c-val">2rem</span>; <span class="c-prop">--espacio-base</span>: <span class="c-val">1rem</span>; }
+}
+<span class="c-at">@media</span> (<span class="c-prop">min-width</span>: <span class="c-val">1200px</span>) {
+  <span class="c-selector">:root</span> { <span class="c-prop">--fs-titulo</span>: <span class="c-val">2.5rem</span>; <span class="c-prop">--espacio-base</span>: <span class="c-val">1.5rem</span>; }
+}
+<span class="c-comment">/* h1, .card, .section se actualizan solos ✨ */</span>
+<span class="c-selector">h1</span>    { <span class="c-prop">font-size</span>: <span class="c-val">var(--fs-titulo)</span>; }
+<span class="c-selector">.card</span> { <span class="c-prop">padding</span>:   <span class="c-val">var(--espacio-base)</span>; }
+            </div>
+          </div>
+
+          <!-- Demo interactivo: simular breakpoints y ver cómo las variables cambian -->
+          <div class="concept-box">
+            <h3>🎮 Simula el cambio de variables por breakpoint</h3>
+            <div class="breakpoint-sim">
+              <div class="bsim-buttons">
+                <button class="bsim-btn active" data-bp="mobile">📱 Móvil</button>
+                <button class="bsim-btn" data-bp="tablet">📟 Tablet</button>
+                <button class="bsim-btn" data-bp="desktop">🖥️ Desktop</button>
+              </div>
+              <div class="bsim-preview" id="bsimPreview">
+                <div class="bsim-title" id="bsimTitle">Título</div>
+                <div class="bsim-card" id="bsimCard">
+                  <p>Tarjeta de contenido con padding variable</p>
+                </div>
+              </div>
+              <div class="bsim-values" id="bsimValues">
+                <code>--fs-titulo: 1.5rem | --espacio-base: 0.75rem</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         SLIDE 10 — TEMAS CLARO/OSCURO
+    ═══════════════════════════════ -->
+    <section class="slide slide--module11" id="slide-10">
+      <div class="slide-header">
+        <span class="badge badge--purple">Módulo 11</span>
+        <h2>Temas Claro / Oscuro con Variables CSS</h2>
+      </div>
+
+      <div class="two-col">
+        <div class="content-col">
+          <div class="code-block">
+<span class="c-comment">/* Método 1: detección automática del SO */</span>
+<span class="c-selector">:root</span> {
+  <span class="c-prop">--bg</span>:   <span class="c-val">#ffffff</span>;
+  <span class="c-prop">--text</span>: <span class="c-val">#222222</span>;
+  <span class="c-prop">--card</span>: <span class="c-val">#f5f5f5</span>;
+}
+<span class="c-at">@media</span> (<span class="c-prop">prefers-color-scheme</span>: <span class="c-val">dark</span>) {
+  <span class="c-selector">:root</span> {
+    <span class="c-prop">--bg</span>:   <span class="c-val">#1e1e1e</span>;
+    <span class="c-prop">--text</span>: <span class="c-val">#e0e0e0</span>;
+    <span class="c-prop">--card</span>: <span class="c-val">#2d2d2d</span>;
+  }
+}
+<span class="c-selector">body</span>  { <span class="c-prop">background</span>: <span class="c-val">var(--bg)</span>; <span class="c-prop">color</span>: <span class="c-val">var(--text)</span>; }
+<span class="c-selector">.card</span> { <span class="c-prop">background</span>: <span class="c-val">var(--card)</span>; }
+          </div>
+          <div class="code-block" style="margin-top:1rem;">
+<span class="c-comment">/* Método 2: clase manual (control con JavaScript) */</span>
+<span class="c-selector">:root</span>           { <span class="c-prop">--bg</span>: <span class="c-val">#fff</span>; <span class="c-prop">--text</span>: <span class="c-val">#222</span>; }
+<span class="c-selector">.tema-oscuro</span>   { <span class="c-prop">--bg</span>: <span class="c-val">#1e1e1e</span>; <span class="c-prop">--text</span>: <span class="c-val">#e0e0e0</span>; }
+
+<span class="c-comment">/* Con JavaScript: */</span>
+<span class="c-comment">// Activar: document.body.classList.add('tema-oscuro')</span>
+<span class="c-comment">// Quitar:  document.body.classList.remove('tema-oscuro')</span>
+<span class="c-comment">// Toggle:  document.body.classList.toggle('tema-oscuro')</span>
+          </div>
+
+          <div class="concept-box highlight-box" style="margin-top:1rem;">
+            <h3>💡 Variables + calc()</h3>
+            <div class="code-block">
+<span class="c-selector">:root</span> { <span class="c-prop">--espacio</span>: <span class="c-val">16px</span>; }
+<span class="c-selector">.caja-doble</span>  { <span class="c-prop">width</span>: <span class="c-val">calc(var(--espacio) * 2)</span>; }
+<span class="c-selector">.sidebar</span>     { <span class="c-prop">width</span>: <span class="c-val">calc(100% - var(--espacio) * 2)</span>; }
+<span class="c-selector">.btn-redondo</span> { <span class="c-prop">border-radius</span>: <span class="c-val">calc(var(--espacio) / 2)</span>; }
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo de tema claro/oscuro -->
+        <div class="visual-col">
+          <h3 class="visual-title">🎮 Demo: switch de tema</h3>
+          <p style="font-size:.82rem; margin-bottom:.5rem;">Prueba el botón de tema 🌙/☀️ arriba a la derecha, o usa el switch de abajo:</p>
+
+          <div class="theme-demo-container" id="themeDemoContainer">
+            <div class="theme-demo-nav">
+              <span class="tdn-logo">🌐 MiSitio</span>
+              <div class="tdn-links">
+                <span>Inicio</span><span>Blog</span><span>Contacto</span>
+              </div>
+            </div>
+            <div class="theme-demo-body">
+              <h3 class="tdb-title">Bienvenido</h3>
+              <p class="tdb-text">Las variables CSS hacen que el cambio de tema sea instantáneo.</p>
+              <div class="tdb-cards">
+                <div class="tdb-card">📊 Estadísticas</div>
+                <div class="tdb-card">🧾 Reportes</div>
+                <div class="tdb-card">⚙️ Configuración</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="theme-switch-demo">
+            <span>☀️ Claro</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="themeDemoSwitch" />
+              <span class="toggle-slider"></span>
+            </label>
+            <span>🌙 Oscuro</span>
+          </div>
+
+          <div class="concept-box" style="margin-top:1rem;">
+            <h3>🏆 Buenas prácticas de nombres</h3>
+            <div class="naming-grid">
+              <div class="naming-good">✅ <code>--color-primario</code></div>
+              <div class="naming-bad">❌ <code>--azul-oscuro</code></div>
+              <div class="naming-good">✅ <code>--espacio-md</code></div>
+              <div class="naming-bad">❌ <code>--16px</code></div>
+              <div class="naming-good">✅ <code>--btn-bg</code></div>
+              <div class="naming-bad">❌ <code>--color3</code></div>
+            </div>
+            <p class="tip-text">El nombre describe el <strong>rol</strong>, no el valor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         SLIDE 11 — EJERCICIOS PRÁCTICOS
+    ═══════════════════════════════ -->
+    <section class="slide slide--exercises" id="slide-11">
+      <div class="slide-header">
+        <span class="badge badge--orange">Práctica</span>
+        <h2>Ejercicios Prácticos</h2>
+      </div>
+
+      <div class="exercises-grid">
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <span class="ex-num">Ejercicio 1</span>
+            <span class="ex-diff diff-easy">⭐ Básico</span>
+          </div>
+          <h3>Configuración Responsive Base</h3>
+          <p><strong>Módulo 9</strong> — Practica media queries Mobile First</p>
+          <div class="ex-steps">
+            <div class="ex-step">Añade <code>&lt;meta viewport&gt;</code> al HTML</div>
+            <div class="ex-step">Estilos base (móvil): h1 a 1.5rem, fondo celeste</div>
+            <div class="ex-step"><code>min-width: 768px</code>: h1 a 2.5rem, fondo verde</div>
+            <div class="ex-step"><code>min-width: 1024px</code>: h1 a 3rem, fondo gris</div>
+          </div>
+          <div class="ex-preview-mini ex-prev-1">
+            <div class="epm-mobile">📱<br/>1.5rem</div>
+            <div class="epm-tablet">📟<br/>2.5rem</div>
+            <div class="epm-desktop">🖥️<br/>3rem</div>
+          </div>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <span class="ex-num">Ejercicio 2</span>
+            <span class="ex-diff diff-easy">⭐⭐ Básico+</span>
+          </div>
+          <h3>Menú Responsive (solo CSS)</h3>
+          <p><strong>Módulo 9</strong> — Layout que cambia con breakpoints</p>
+          <div class="ex-steps">
+            <div class="ex-step">Lista de nav: vertical en móvil con borders</div>
+            <div class="ex-step"><code>min-width: 768px</code>: menú horizontal con <code>flex</code></div>
+            <div class="ex-step"><code>min-width: 1024px</code>: padding extra</div>
+            <div class="ex-step">⚡ Sin JavaScript — solo CSS</div>
+          </div>
+          <div class="ex-preview-mini">
+            <div class="nav-demo-mobile">
+              <div class="nd-item">Inicio</div>
+              <div class="nd-item">Blog</div>
+              <div class="nd-item">Contacto</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <span class="ex-num">Ejercicio 3</span>
+            <span class="ex-diff diff-medium">⭐⭐⭐ Intermedio</span>
+          </div>
+          <h3>Tooltip con position: absolute</h3>
+          <p><strong>Módulo 10</strong> — El patrón relative + absolute</p>
+          <div class="ex-steps">
+            <div class="ex-step">Contenedor con <code>position: relative</code></div>
+            <div class="ex-step">Span oculto dentro (el tooltip)</div>
+            <div class="ex-step">Al hacer <code>:hover</code>, mostrar el span</div>
+            <div class="ex-step">Tooltip: <code>position: absolute; bottom: 100%</code></div>
+          </div>
+          <div class="ex-preview-mini">
+            <div class="tooltip-demo-wrap" style="position:relative; display:inline-block;">
+              <span class="tooltip-trigger">Pasa el cursor 👆</span>
+              <div class="tooltip-bubble">¡Soy un tooltip!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ex-card">
+          <div class="ex-top">
+            <span class="ex-num">Ejercicio 4</span>
+            <span class="ex-diff diff-medium">⭐⭐⭐ Intermedio</span>
+          </div>
+          <h3>Header fijo + Sticky sidebar</h3>
+          <p><strong>Módulo 10</strong> — Fixed y sticky juntos</p>
+          <div class="ex-steps">
+            <div class="ex-step">Header: <code>position: fixed; top: 0; width: 100%</code></div>
+            <div class="ex-step">Añadir <code>padding-top</code> al body</div>
+            <div class="ex-step">Layout 2 columnas: sidebar + main</div>
+            <div class="ex-step">Sidebar: <code>position: sticky; top: 80px</code></div>
+          </div>
+          <div class="ex-preview-mini layout-preview">
+            <div class="lp-header">Header fixed</div>
+            <div class="lp-body">
+              <div class="lp-side">Sticky<br/>Sidebar</div>
+              <div class="lp-main">Contenido largo…</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ex-card ex-card--featured">
+          <div class="ex-top">
+            <span class="ex-num">Ejercicio 5</span>
+            <span class="ex-diff diff-hard">⭐⭐⭐⭐ Avanzado</span>
+          </div>
+          <h3>Sistema de Diseño con Variables CSS</h3>
+          <p><strong>Módulo 11</strong> — Landing page completa con variables + temas</p>
+          <div class="ex-steps">
+            <div class="ex-step">Crea <code>variables.css</code> con: colores, fuentes, espaciados, bordes</div>
+            <div class="ex-step">Construye hero + tarjetas + footer usando <em>solo</em> variables</div>
+            <div class="ex-step">Variables en <code>@media</code> para responsive automático</div>
+            <div class="ex-step">Switch JS que agrega <code>.tema-oscuro</code> al body</div>
+            <div class="ex-step">Bonus: <code>prefers-color-scheme</code> automático</div>
+          </div>
+          <div class="ex-preview-mini ds-preview">
+            <div class="ds-nav">Nav</div>
+            <div class="ds-hero">Hero</div>
+            <div class="ds-cards">
+              <div class="ds-card">F1</div>
+              <div class="ds-card">F2</div>
+              <div class="ds-card">F3</div>
+            </div>
+            <div class="ds-footer">Footer</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         SLIDE 12 — CIERRE Y RECURSOS
+    ═══════════════════════════════ -->
+    <section class="slide slide--closing" id="slide-12">
+      <div class="slide-header">
+        <span class="badge badge--gold">Cierre</span>
+        <h2>Resumen Final y Recursos</h2>
+      </div>
+
+      <div class="closing-layout">
+
+        <!-- Resumen de los 3 módulos -->
+        <div class="summary-modules">
+          <div class="sum-module sum-m9">
+            <h3>📱 Módulo 9 — Responsive</h3>
+            <div class="sum-grid">
+              <div class="sum-item"><code>&lt;meta viewport&gt;</code><span>Obligatorio siempre</span></div>
+              <div class="sum-item"><code>@media (min-width)</code><span>Mobile First ✅</span></div>
+              <div class="sum-item"><code>max-width: 100%</code><span>Imágenes fluidas</span></div>
+              <div class="sum-item"><code>clamp(min,val,max)</code><span>Tipografía fluida</span></div>
+              <div class="sum-item"><code>auto-fit + minmax</code><span>Grid sin breakpoints</span></div>
+            </div>
+          </div>
+
+          <div class="sum-module sum-m10">
+            <h3>📌 Módulo 10 — Posicionamiento</h3>
+            <div class="sum-grid">
+              <div class="sum-item"><code>position: relative</code><span>Contexto para hijos absolute</span></div>
+              <div class="sum-item"><code>position: absolute</code><span>Sale del flujo, flota</span></div>
+              <div class="sum-item"><code>position: fixed</code><span>Fijo al viewport</span></div>
+              <div class="sum-item"><code>position: sticky</code><span>Híbrido relative+fixed</span></div>
+              <div class="sum-item"><code>z-index</code><span>Orden de capas</span></div>
+            </div>
+          </div>
+
+          <div class="sum-module sum-m11">
+            <h3>🎨 Módulo 11 — Variables CSS</h3>
+            <div class="sum-grid">
+              <div class="sum-item"><code>:root { --var: val }</code><span>Variable global</span></div>
+              <div class="sum-item"><code>var(--nombre)</code><span>Usar la variable</span></div>
+              <div class="sum-item"><code>var(--var, respaldo)</code><span>Con valor de reserva</span></div>
+              <div class="sum-item"><code>@media en :root</code><span>Sistema responsive automático</span></div>
+              <div class="sum-item"><code>prefers-color-scheme</code><span>Tema del SO</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reto final + recursos -->
+        <div class="closing-right">
+          <div class="final-challenge-box">
+            <h3>🏆 Mini Reto Final</h3>
+            <p>Sin ver apuntes, construye una <strong>landing page</strong> que combine los 3 módulos:</p>
+            <div class="challenge-checklist">
+              <div class="chk-item">☐ <code>&lt;meta viewport&gt;</code> + Mobile First con 2 breakpoints</div>
+              <div class="chk-item">☐ Navbar con <code>position: fixed</code></div>
+              <div class="chk-item">☐ Hero con tarjeta y etiqueta <code>position: absolute</code></div>
+              <div class="chk-item">☐ Grid de 3 cards con <code>auto-fit + minmax</code></div>
+              <div class="chk-item">☐ Variables CSS en <code>:root</code> para todos los colores</div>
+              <div class="chk-item">☐ Switch JS para tema claro/oscuro</div>
+            </div>
+          </div>
+
+          <div class="resources-box">
+            <h3>📚 Recursos para seguir</h3>
+            <div class="resource-list">
+              <div class="resource-item">
+                <span class="res-icon">🌐</span>
+                <div>
+                  <strong>MDN Web Docs</strong>
+                  <small>developer.mozilla.org/es · Referencia oficial</small>
+                </div>
+              </div>
+              <div class="resource-item">
+                <span class="res-icon">🎮</span>
+                <div>
+                  <strong>CSS Grid Garden</strong>
+                  <small>cssgridgarden.com · Aprende jugando</small>
+                </div>
+              </div>
+              <div class="resource-item">
+                <span class="res-icon">📐</span>
+                <div>
+                  <strong>web.dev / min-max-clamp</strong>
+                  <small>Guía completa de clamp()</small>
+                </div>
+              </div>
+              <div class="resource-item">
+                <span class="res-icon">🎨</span>
+                <div>
+                  <strong>CSS Tricks Custom Properties</strong>
+                  <small>css-tricks.com · Guía completa de variables</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="closing-thanks">
+            <p>¡Lo lograste! 🎉</p>
+            <small>Diseño Web con CSS · Universidad de Oriente · 2026</small>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main><!-- /stage -->
+
+  <!-- ╔═══════════════════════════════════════════════╗
+       ║  CONTROLES DE NAVEGACIÓN                      ║
+       ╚═══════════════════════════════════════════════╝ -->
+  <nav class="nav-bar" id="navBar">
+    <button class="nav-btn" id="prevBtn" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      Anterior
+    </button>
+
+    <div class="dot-row" id="dotRow"></div>
+
+    <button class="nav-btn nav-btn--primary" id="nextBtn" aria-label="Siguiente">
+      Siguiente
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
